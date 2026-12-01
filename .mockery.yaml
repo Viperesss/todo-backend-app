@@ -1,0 +1,11 @@
+template: testify
+
+packages:
+  github.com/Viperesss/todo-backend-app/internal/features/users/service:
+    interfaces:
+      UsersRepository:
+        config:
+          dir: internal/core/mocks/features/users
+          filename: users_repository.go
+          structname: MockUsersRepository
+          pkgname: core_mocks_users
