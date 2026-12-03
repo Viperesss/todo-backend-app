@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/Viperesss/todo-backend-app/internal/core/domain"
-	core_mocks_users "github.com/Viperesss/todo-backend-app/internal/core/mocks/features/users"
+	core_mock_users "github.com/Viperesss/todo-backend-app/internal/core/mock/features/users"
 	users_service "github.com/Viperesss/todo-backend-app/internal/features/users/service"
 )
 
@@ -66,7 +66,7 @@ func TestCreateUser(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			repository := core_mocks_users.NewMockUsersRepository(t)
+			repository := core_mock_users.NewMockUsersRepository(t)
 
 			if tt.wantRepoCall {
 				repository.EXPECT().
