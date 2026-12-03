@@ -5,7 +5,7 @@ packages:
     interfaces:
       UsersRepository:
         config:
-          dir: internal/core/mocks/features/users
+          dir: internal/core/mock/features/users
           filename: users_repository.go
           structname: MockUsersRepository
-          pkgname: core_mocks_users
+          pkgname: core_mock_users

@@ -7,7 +7,7 @@ import (
 
 	"github.com/Viperesss/todo-backend-app/internal/core/domain"
 	core_errors "github.com/Viperesss/todo-backend-app/internal/core/errors"
-	core_mocks_users "github.com/Viperesss/todo-backend-app/internal/core/mocks/features/users"
+	core_mock_users "github.com/Viperesss/todo-backend-app/internal/core/mock/features/users"
 	users_service "github.com/Viperesss/todo-backend-app/internal/features/users/service"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -55,7 +55,7 @@ func TestGetUser(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			repository := core_mocks_users.NewMockUsersRepository(t)
+			repository := core_mock_users.NewMockUsersRepository(t)
 			service := users_service.NewService(repository)
 
 			repository.
@@ -65,6 +65,7 @@ func TestGetUser(t *testing.T) {
 				Once()
 
 			user, err := service.GetUser(ctx, tt.userID)
+
 			if tt.wantErr != nil {
 				require.ErrorIs(t, err, tt.wantErr)
 			} else {
@@ -75,12 +76,3 @@ func TestGetUser(t *testing.T) {
 		})
 	}
 }
-
-// func (s *Service) GetUser(ctx context.Context, id int) (domain.User, error) {
-// 	user, err := s.usersRepository.GetUser(ctx, id)
-// 	if err != nil {
-// 		return domain.User{}, fmt.Errorf("get user from repository: %w", err)
-// 	}
-
-// 	return user, nil
-// }
