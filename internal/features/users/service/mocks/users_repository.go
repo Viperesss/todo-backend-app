@@ -2,7 +2,7 @@
 // github.com/vektra/mockery
 // template: testify
 
-package core_mock_users
+package users_service_mock
 
 import (
 	"context"

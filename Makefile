@@ -58,3 +58,9 @@ migrate-action:
 		-path /migrations \
 		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@app-postgres:5432/${POSTGRES_DB}?sslmode=disable \
 		"${action}"
+
+tests:
+	go test ./internal/features/users/service/...
+
+tests-v:
+	go test ./internal/features/users/service/... -v

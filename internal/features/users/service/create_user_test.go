@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/Viperesss/todo-backend-app/internal/core/domain"
-	core_mock_users "github.com/Viperesss/todo-backend-app/internal/core/mock/features/users"
 	users_service "github.com/Viperesss/todo-backend-app/internal/features/users/service"
+	core_mock_users "github.com/Viperesss/todo-backend-app/internal/features/users/service/mocks"
 )
 
 func TestCreateUser(t *testing.T) {
