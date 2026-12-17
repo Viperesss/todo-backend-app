@@ -33,6 +33,7 @@ func (h *HTTPResponseHandler) PanicResponse(p any, msg string) {
 }
 
 func (h *HTTPResponseHandler) JSONResponse(responseBody any, statusCode int) {
+	h.rw.Header().Set("Content-Type", "application/json")
 	h.rw.WriteHeader(statusCode)
 
 	if err := json.NewEncoder(h.rw).Encode(responseBody); err != nil {
@@ -68,8 +69,8 @@ func (h *HTTPResponseHandler) ErrorResponse(err error, msg string) {
 
 func (h *HTTPResponseHandler) errorResponse(statusCode int, err error, msg string) {
 	response := map[string]string{
-		"messsage": msg,
-		"error":    err.Error(),
+		"message": msg,
+		"error":   err.Error(),
 	}
 
 	h.JSONResponse(response, statusCode)
