@@ -5,7 +5,15 @@ packages:
     interfaces:
       UsersRepository:
         config:
-          dir: internal/core/mock/features/users
+          dir: internal/features/users/service/mocks
           filename: users_repository.go
           structname: MockUsersRepository
-          pkgname: core_mock_users
+          pkgname: users_service_mock
+  github.com/Viperesss/todo-backend-app/internal/features/users/transport/http:
+    interfaces:
+      UsersService:
+        config:
+          dir: internal/features/users/transport/http/mocks
+          filename: users_service.go
+          structname: MockUsersService
+          pkgname: users_transport_http_mock

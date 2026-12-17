@@ -7,8 +7,8 @@ import (
 
 	"github.com/Viperesss/todo-backend-app/internal/core/domain"
 	core_errors "github.com/Viperesss/todo-backend-app/internal/core/errors"
-	core_mock_users "github.com/Viperesss/todo-backend-app/internal/core/mock/features/users"
 	users_service "github.com/Viperesss/todo-backend-app/internal/features/users/service"
+	core_mock_users "github.com/Viperesss/todo-backend-app/internal/features/users/service/mocks"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 )
