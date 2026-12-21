@@ -1,51 +1,20 @@
 package users_transport_http_test
 
 import (
-	"context"
 	"encoding/json"
-	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
 	"github.com/Viperesss/todo-backend-app/internal/core/domain"
-	core_logger "github.com/Viperesss/todo-backend-app/internal/core/logger"
 	users_transport_http "github.com/Viperesss/todo-backend-app/internal/features/users/transport/http"
 	users_transport_http_mock "github.com/Viperesss/todo-backend-app/internal/features/users/transport/http/mocks"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
 )
 
-func Ptr[T any](v T) *T {
-	return &v
-}
-
-const JSONContentType = "application/json"
-
 func TestCreateUser(t *testing.T) {
-	serviceErr := errors.New("service returned error")
-	expectedUser := domain.NewUserUninitialized("Жмышенко Валерий Альбертович", Ptr("+12223334455"))
-	validBody := `{
-				"full_name": "Жмышенко Валерий Альбертович",
-        		"phone_number": "+12223334455"
-			}`
-
-	validServiceUser := domain.User{
-		ID:          1,
-		Version:     1,
-		FullName:    "Жмышенко Валерий Альбертович",
-		PhoneNumber: Ptr("+12223334455"),
-	}
-
-	validRespDTO := users_transport_http.CreateUserResponse{
-		ID:          1,
-		Version:     1,
-		FullName:    "Жмышенко Валерий Альбертович",
-		PhoneNumber: Ptr("+12223334455"),
-	}
-
 	tests := []struct {
 		name string
 
@@ -74,7 +43,7 @@ func TestCreateUser(t *testing.T) {
 			}`,
 
 			wantStatusCode:   http.StatusBadRequest,
-			wantContentType:  JSONContentType,
+			wantContentType:  сontentTypeJSON,
 			wantErrorMessage: "failed to decode and validate HTTP request",
 		},
 		{
@@ -88,7 +57,7 @@ func TestCreateUser(t *testing.T) {
 			`,
 
 			wantStatusCode:   http.StatusBadRequest,
-			wantContentType:  JSONContentType,
+			wantContentType:  сontentTypeJSON,
 			wantErrorMessage: "failed to decode and validate HTTP request",
 		},
 		{
@@ -102,8 +71,8 @@ func TestCreateUser(t *testing.T) {
 			serviceUser:         validServiceUser,
 
 			wantStatusCode:  http.StatusCreated,
-			wantContentType: JSONContentType,
-			wantSuccessResp: validRespDTO,
+			wantContentType: сontentTypeJSON,
+			wantSuccessResp: users_transport_http.CreateUserResponse(validRespDTO),
 
 			wantServiceCall: true,
 		},
@@ -118,7 +87,7 @@ func TestCreateUser(t *testing.T) {
 			serviceErr:          serviceErr,
 
 			wantStatusCode:   http.StatusInternalServerError,
-			wantContentType:  JSONContentType,
+			wantContentType:  сontentTypeJSON,
 			wantErrorMessage: "failed to create user",
 
 			wantServiceCall: true,
@@ -128,7 +97,7 @@ func TestCreateUser(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			// в запрос зашивается логгер на уровне middlware, нужна заглушка
-			r := newTestRequest(tt.method, tt.path, tt.body)
+			r := newCreateUserTestRequest(tt.method, tt.path, tt.body)
 			w := httptest.NewRecorder()
 
 			service := users_transport_http_mock.NewMockUsersService(t)
@@ -173,14 +142,6 @@ func TestCreateUser(t *testing.T) {
 
 }
 
-func newTestRequest(method, url, body string) *http.Request {
-	r := httptest.NewRequest(method, url, strings.NewReader(body))
-
-	logger := &core_logger.Logger{
-		Logger: zap.NewNop(),
-	}
-
-	ctx := context.WithValue(r.Context(), "log", logger)
-
-	return r.WithContext(ctx)
+func newCreateUserTestRequest(method, url, body string) *http.Request {
+	return reqWithLogAndCtx(method, url, strings.NewReader(body))
 }

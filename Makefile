@@ -60,7 +60,25 @@ migrate-action:
 		"${action}"
 
 tests:
-	go test ./internal/features/users/service/...
+	@go test $$(go list ./... | while read pkg; do \
+		dir=$$(go list -f '{{.Dir}}' $$pkg); \
+		if ls $$dir/*_test.go >/dev/null 2>&1; then echo $$pkg; fi; \
+	done)
 
 tests-v:
-	go test ./internal/features/users/service/... -v
+	@go test -v $$(go list ./... | while read pkg; do \
+		dir=$$(go list -f '{{.Dir}}' $$pkg); \
+		if ls $$dir/*_test.go >/dev/null 2>&1; then echo $$pkg; fi; \
+	done)
+
+tests-service:
+	@go test ./internal/features/users/service/...
+
+tests-service-v:
+	@go test ./internal/features/users/service/... -v
+
+tests-http:
+	@go test ./internal/features/users/transport/http/...
+
+tests-http-v:
+	@go test ./internal/features/users/transport/http/... -v
