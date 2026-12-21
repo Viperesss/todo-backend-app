@@ -14,10 +14,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func Ptr[T any](v T) *T {
-	return &v
-}
-
 func TestCreateUser(t *testing.T) {
 	tests := []struct {
 		name string
@@ -47,7 +43,7 @@ func TestCreateUser(t *testing.T) {
 			}`,
 
 			wantStatusCode:   http.StatusBadRequest,
-			wantContentType:  JSONContentType,
+			wantContentType:  сontentTypeJSON,
 			wantErrorMessage: "failed to decode and validate HTTP request",
 		},
 		{
@@ -61,7 +57,7 @@ func TestCreateUser(t *testing.T) {
 			`,
 
 			wantStatusCode:   http.StatusBadRequest,
-			wantContentType:  JSONContentType,
+			wantContentType:  сontentTypeJSON,
 			wantErrorMessage: "failed to decode and validate HTTP request",
 		},
 		{
@@ -75,7 +71,7 @@ func TestCreateUser(t *testing.T) {
 			serviceUser:         validServiceUser,
 
 			wantStatusCode:  http.StatusCreated,
-			wantContentType: JSONContentType,
+			wantContentType: сontentTypeJSON,
 			wantSuccessResp: users_transport_http.CreateUserResponse(validRespDTO),
 
 			wantServiceCall: true,
@@ -91,7 +87,7 @@ func TestCreateUser(t *testing.T) {
 			serviceErr:          serviceErr,
 
 			wantStatusCode:   http.StatusInternalServerError,
-			wantContentType:  JSONContentType,
+			wantContentType:  сontentTypeJSON,
 			wantErrorMessage: "failed to create user",
 
 			wantServiceCall: true,

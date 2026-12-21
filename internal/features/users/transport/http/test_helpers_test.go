@@ -13,14 +13,15 @@ import (
 	"go.uber.org/zap"
 )
 
-const JSONContentType = "application/json"
-
-var validUserId = "12"
-var invalidUserId = "www"
+const (
+	validUserID     = "12"
+	invalidUserID   = "www"
+	сontentTypeJSON = "application/json"
+)
 
 var serviceErr = errors.New("service returned error")
 
-var expectedUser = domain.NewUserUninitialized("Жмышенко Валерий Альбертович", Ptr("+12223334455"))
+var expectedUser = domain.NewUserUninitialized("Жмышенко Валерий Альбертович", ptr("+12223334455"))
 
 var validBody = `{
 				"full_name": "Жмышенко Валерий Альбертович",
@@ -28,17 +29,17 @@ var validBody = `{
 			}`
 
 var validServiceUser = domain.User{
-	ID:          1,
+	ID:          12,
 	Version:     1,
 	FullName:    "Жмышенко Валерий Альбертович",
-	PhoneNumber: Ptr("+12223334455"),
+	PhoneNumber: ptr("+12223334455"),
 }
 
 var validRespDTO = users_transport_http.UserDTOResponse{
-	ID:          1,
+	ID:          12,
 	Version:     1,
 	FullName:    "Жмышенко Валерий Альбертович",
-	PhoneNumber: Ptr("+12223334455"),
+	PhoneNumber: ptr("+12223334455"),
 }
 
 func reqWithLogAndCtx(method, url string, body io.Reader) *http.Request {
@@ -51,4 +52,8 @@ func reqWithLogAndCtx(method, url string, body io.Reader) *http.Request {
 	ctx := context.WithValue(request.Context(), "log", logger)
 
 	return request.WithContext(ctx)
+}
+
+func ptr[T any](v T) *T {
+	return &v
 }

@@ -19,7 +19,7 @@ func TestGetUser(t *testing.T) {
 	tests := []struct {
 		name string
 
-		userId         string
+		userID         string
 		expectedUserID int
 
 		wantServiceUser domain.User
@@ -34,7 +34,7 @@ func TestGetUser(t *testing.T) {
 		{
 			name: "service error 'internal err'",
 
-			userId:         validUserId,
+			userID:         validUserID,
 			expectedUserID: 12,
 
 			wantServiceErr: serviceErr,
@@ -47,7 +47,7 @@ func TestGetUser(t *testing.T) {
 		{
 			name: "service error 'not found'",
 
-			userId:         validUserId,
+			userID:         validUserID,
 			expectedUserID: 12,
 
 			wantServiceErr: core_errors.ErrNotFound,
@@ -60,7 +60,7 @@ func TestGetUser(t *testing.T) {
 		{
 			name: "invalid user id",
 
-			userId: invalidUserId,
+			userID: invalidUserID,
 
 			wantStatusCode: http.StatusBadRequest,
 
@@ -69,7 +69,7 @@ func TestGetUser(t *testing.T) {
 		{
 			name: "success",
 
-			userId:         validUserId,
+			userID:         validUserID,
 			expectedUserID: 12,
 
 			wantServiceUser: validServiceUser,
@@ -83,7 +83,7 @@ func TestGetUser(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := newGetUserRequest(t, tt.userId)
+			r := newGetUserTestRequest(t, tt.userID)
 			w := httptest.NewRecorder()
 
 			service := users_transport_http_mock.NewMockUsersService(t)
@@ -98,7 +98,7 @@ func TestGetUser(t *testing.T) {
 
 			handler.GetUser(w, r)
 			require.Equal(t, tt.wantStatusCode, w.Code)
-			require.Equal(t, JSONContentType, w.Header().Get("Content-Type"))
+			require.Equal(t, сontentTypeJSON, w.Header().Get("Content-Type"))
 
 			if w.Code == http.StatusOK {
 				var got users_transport_http.GetUserResponse
@@ -124,14 +124,14 @@ func TestGetUser(t *testing.T) {
 	}
 }
 
-func newGetUserRequest(t *testing.T, id string) *http.Request {
+func newGetUserTestRequest(t *testing.T, userID string) *http.Request {
 	t.Helper()
 
-	url, err := url.JoinPath("/users", id)
+	url, err := url.JoinPath("/users", userID)
 	require.NoError(t, err)
 
 	request := reqWithLogAndCtx(http.MethodGet, url, nil)
-	request.SetPathValue("id", id)
+	request.SetPathValue("id", userID)
 
 	return request
 }

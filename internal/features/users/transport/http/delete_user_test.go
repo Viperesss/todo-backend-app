@@ -20,7 +20,7 @@ func TestDeleteUser(t *testing.T) {
 	tests := []struct {
 		name string
 
-		userId         string
+		userID         string
 		expectedUserID int
 
 		serviceErr error
@@ -33,7 +33,7 @@ func TestDeleteUser(t *testing.T) {
 		{
 			name: "service error 'internal err'",
 
-			userId:         validUserId,
+			userID:         validUserID,
 			expectedUserID: 12,
 
 			serviceErr: errors.New("some service error"),
@@ -46,7 +46,7 @@ func TestDeleteUser(t *testing.T) {
 		{
 			name: "service error 'not found'",
 
-			userId:         validUserId,
+			userID:         validUserID,
 			expectedUserID: 12,
 
 			serviceErr: core_errors.ErrNotFound,
@@ -59,7 +59,7 @@ func TestDeleteUser(t *testing.T) {
 		{
 			name: "invalid user id",
 
-			userId: invalidUserId,
+			userID: invalidUserID,
 
 			wantStatusCode: http.StatusBadRequest,
 
@@ -68,7 +68,7 @@ func TestDeleteUser(t *testing.T) {
 		{
 			name: "success",
 
-			userId:         validUserId,
+			userID:         validUserID,
 			expectedUserID: 12,
 
 			wantStatusCode: http.StatusNoContent,
@@ -79,7 +79,7 @@ func TestDeleteUser(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := newDeleteTestRequest(t, tt.userId)
+			r := newDeleteTestRequest(t, tt.userID)
 			w := httptest.NewRecorder()
 
 			service := users_transport_http_mock.NewMockUsersService(t)
@@ -102,7 +102,7 @@ func TestDeleteUser(t *testing.T) {
 				err := json.NewDecoder(w.Body).Decode(&errDTO)
 				require.NoError(t, err)
 
-				assert.Equal(t, JSONContentType, w.Header().Get("Content-Type"))
+				assert.Equal(t, сontentTypeJSON, w.Header().Get("Content-Type"))
 
 				require.Equal(t, tt.wantErrorMessage, errDTO["message"])
 				require.NotEmpty(t, errDTO["error"])
@@ -117,14 +117,14 @@ func TestDeleteUser(t *testing.T) {
 	}
 }
 
-func newDeleteTestRequest(t *testing.T, userId string) *http.Request {
+func newDeleteTestRequest(t *testing.T, userID string) *http.Request {
 	t.Helper()
 
-	url, err := url.JoinPath("/users", userId)
+	url, err := url.JoinPath("/users", userID)
 	require.NoError(t, err)
 
 	request := reqWithLogAndCtx(http.MethodDelete, url, nil)
-	request.SetPathValue("id", userId)
+	request.SetPathValue("id", userID)
 
 	return request
 }
