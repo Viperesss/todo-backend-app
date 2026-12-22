@@ -10,11 +10,11 @@ import (
 
 func (s *Service) GetUsers(ctx context.Context, limit, offset *int) ([]domain.User, error) {
 	if limit != nil && *limit < 0 {
-		return nil, fmt.Errorf("limit must be non-negatime: %w", core_errors.ErrInvalidArgument)
+		return nil, fmt.Errorf("limit must be non-negative: %w", core_errors.ErrInvalidArgument)
 	}
 
 	if offset != nil && *offset < 0 {
-		return nil, fmt.Errorf("offset must be non-negatime: %w", core_errors.ErrInvalidArgument)
+		return nil, fmt.Errorf("offset must be non-negatve: %w", core_errors.ErrInvalidArgument)
 	}
 
 	usersDomain, err := s.usersRepository.GetUsers(ctx, limit, offset)

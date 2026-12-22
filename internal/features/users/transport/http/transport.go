@@ -37,7 +37,7 @@ func (h *HttpHandler) Routes() []core_http_server.Route {
 		{
 			Method:  http.MethodGet,
 			Path:    "/users",
-			Handler: h.GetUsersHandler,
+			Handler: h.GetUsers,
 		},
 		{
 			Method:  http.MethodGet,
