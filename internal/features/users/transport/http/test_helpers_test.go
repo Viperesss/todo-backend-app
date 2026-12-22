@@ -16,7 +16,7 @@ import (
 const (
 	validUserID     = "12"
 	invalidUserID   = "www"
-	сontentTypeJSON = "application/json"
+	contentTypeJSON = "application/json"
 )
 
 var serviceErr = errors.New("service returned error")

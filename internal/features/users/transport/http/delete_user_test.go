@@ -102,7 +102,7 @@ func TestDeleteUser(t *testing.T) {
 				err := json.NewDecoder(w.Body).Decode(&errDTO)
 				require.NoError(t, err)
 
-				assert.Equal(t, сontentTypeJSON, w.Header().Get("Content-Type"))
+				assert.Equal(t, contentTypeJSON, w.Header().Get("Content-Type"))
 
 				require.Equal(t, tt.wantErrorMessage, errDTO["message"])
 				require.NotEmpty(t, errDTO["error"])

@@ -98,7 +98,7 @@ func TestGetUser(t *testing.T) {
 
 			handler.GetUser(w, r)
 			require.Equal(t, tt.wantStatusCode, w.Code)
-			require.Equal(t, сontentTypeJSON, w.Header().Get("Content-Type"))
+			require.Equal(t, contentTypeJSON, w.Header().Get("Content-Type"))
 
 			if w.Code == http.StatusOK {
 				var got users_transport_http.GetUserResponse

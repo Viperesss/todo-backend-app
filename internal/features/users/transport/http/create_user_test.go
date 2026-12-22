@@ -43,7 +43,7 @@ func TestCreateUser(t *testing.T) {
 			}`,
 
 			wantStatusCode:   http.StatusBadRequest,
-			wantContentType:  сontentTypeJSON,
+			wantContentType:  contentTypeJSON,
 			wantErrorMessage: "failed to decode and validate HTTP request",
 		},
 		{
@@ -57,7 +57,7 @@ func TestCreateUser(t *testing.T) {
 			`,
 
 			wantStatusCode:   http.StatusBadRequest,
-			wantContentType:  сontentTypeJSON,
+			wantContentType:  contentTypeJSON,
 			wantErrorMessage: "failed to decode and validate HTTP request",
 		},
 		{
@@ -71,7 +71,7 @@ func TestCreateUser(t *testing.T) {
 			serviceUser:         validServiceUser,
 
 			wantStatusCode:  http.StatusCreated,
-			wantContentType: сontentTypeJSON,
+			wantContentType: contentTypeJSON,
 			wantSuccessResp: users_transport_http.CreateUserResponse(validRespDTO),
 
 			wantServiceCall: true,
@@ -87,7 +87,7 @@ func TestCreateUser(t *testing.T) {
 			serviceErr:          serviceErr,
 
 			wantStatusCode:   http.StatusInternalServerError,
-			wantContentType:  сontentTypeJSON,
+			wantContentType:  contentTypeJSON,
 			wantErrorMessage: "failed to create user",
 
 			wantServiceCall: true,

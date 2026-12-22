@@ -11,7 +11,7 @@ import (
 
 type GetUsersResponse []UserDTOResponse
 
-func (h *HttpHandler) GetUsersHandler(w http.ResponseWriter, r *http.Request) {
+func (h *HttpHandler) GetUsers(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPresponseHandler(log, w)
@@ -43,7 +43,7 @@ func getLimitOffsetQueryParams(r *http.Request) (*int, *int, error) {
 
 	offset, err := core_http_utils.GetIntQueryParam(r, "offset")
 	if err != nil {
-		return nil, nil, fmt.Errorf("get 'param' query param: %w", err)
+		return nil, nil, fmt.Errorf("get 'offset' query param: %w", err)
 	}
 
 	return limit, offset, nil
