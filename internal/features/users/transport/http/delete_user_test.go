@@ -5,7 +5,6 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"testing"
 
 	core_errors "github.com/Viperesss/todo-backend-app/internal/core/errors"
@@ -79,7 +78,7 @@ func TestDeleteUser(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := newDeleteTestRequest(t, tt.userID)
+			r := newDeleteTestRequest(tt.userID)
 			w := httptest.NewRecorder()
 
 			service := users_transport_http_mock.NewMockUsersService(t)
@@ -117,13 +116,8 @@ func TestDeleteUser(t *testing.T) {
 	}
 }
 
-func newDeleteTestRequest(t *testing.T, userID string) *http.Request {
-	t.Helper()
-
-	url, err := url.JoinPath("/users", userID)
-	require.NoError(t, err)
-
-	request := reqWithLogAndCtx(http.MethodDelete, url, nil)
+func newDeleteTestRequest(userID string) *http.Request {
+	request := reqWithLogAndCtx(http.MethodDelete, basePath, nil)
 	request.SetPathValue("id", userID)
 
 	return request

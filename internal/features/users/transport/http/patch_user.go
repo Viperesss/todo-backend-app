@@ -47,7 +47,7 @@ func (r *PatchUserRequest) Validate() error {
 	return nil
 }
 
-type PatchuserResponse UserDTOResponse
+type PatchUserResponse UserDTOResponse
 
 func (h *HttpHandler) PatchUser(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
@@ -76,7 +76,7 @@ func (h *HttpHandler) PatchUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response := userDTOFromDomain(userDomain)
+	response := PatchUserResponse(userDTOFromDomain(userDomain))
 
 	responseHandler.JSONResponse(response, http.StatusOK)
 }

@@ -17,6 +17,7 @@ const (
 	validUserID     = "12"
 	invalidUserID   = "www"
 	contentTypeJSON = "application/json"
+	basePath        = "/users"
 )
 
 var serviceErr = errors.New("service returned error")
@@ -40,6 +41,17 @@ var validRespDTO = users_transport_http.UserDTOResponse{
 	Version:     1,
 	FullName:    "Жмышенко Валерий Альбертович",
 	PhoneNumber: ptr("+12223334455"),
+}
+
+var validUserPatch = domain.UserPatch{
+	FullName: domain.Nullable[string]{
+		Value: ptr("Жмышенко Валерий Альбертович"),
+		Set:   true,
+	},
+	PhoneNumber: domain.Nullable[string]{
+		Value: ptr("+12223334455"),
+		Set:   true,
+	},
 }
 
 func reqWithLogAndCtx(method, url string, body io.Reader) *http.Request {
