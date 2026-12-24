@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"testing"
 
 	"github.com/Viperesss/todo-backend-app/internal/core/domain"
@@ -83,7 +82,7 @@ func TestGetUser(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := newGetUserTestRequest(t, tt.userID)
+			r := newGetUserTestRequest(tt.userID)
 			w := httptest.NewRecorder()
 
 			service := users_transport_http_mock.NewMockUsersService(t)
@@ -124,13 +123,8 @@ func TestGetUser(t *testing.T) {
 	}
 }
 
-func newGetUserTestRequest(t *testing.T, userID string) *http.Request {
-	t.Helper()
-
-	url, err := url.JoinPath("/users", userID)
-	require.NoError(t, err)
-
-	request := reqWithLogAndCtx(http.MethodGet, url, nil)
+func newGetUserTestRequest(userID string) *http.Request {
+	request := reqWithLogAndCtx(http.MethodGet, basePath, nil)
 	request.SetPathValue("id", userID)
 
 	return request

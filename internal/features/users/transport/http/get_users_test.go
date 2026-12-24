@@ -160,7 +160,8 @@ func TestGetUsers(t *testing.T) {
 				service.
 					EXPECT().
 					GetUsers(r.Context(), tt.expectedLimit, tt.expectedOffset).
-					Return(tt.ServiceUsers, tt.ServiceErr)
+					Return(tt.ServiceUsers, tt.ServiceErr).
+					Once()
 			}
 
 			handler.GetUsers(w, r)
@@ -192,7 +193,7 @@ func TestGetUsers(t *testing.T) {
 }
 
 func newGetUsersTestRequest(limit, offset string) *http.Request {
-	r := reqWithLogAndCtx(http.MethodGet, "/users", nil)
+	r := reqWithLogAndCtx(http.MethodGet, basePath, nil)
 
 	query := r.URL.Query()
 	if limit != "" {

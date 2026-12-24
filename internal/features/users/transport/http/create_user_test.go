@@ -2,6 +2,7 @@ package users_transport_http_test
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -36,7 +37,7 @@ func TestCreateUser(t *testing.T) {
 			name: "ValidateRequest error",
 
 			method: http.MethodPost,
-			path:   "/users",
+			path:   basePath,
 			body: `{
 				"full_name": "Я",
         		"phone_number": "12"
@@ -50,7 +51,7 @@ func TestCreateUser(t *testing.T) {
 			name: "DecodeRequest error",
 
 			method: http.MethodPost,
-			path:   "/users",
+			path:   basePath,
 			body: `{
 				"full_name": "Жмышенко Валерий Альбертович",
         		"phone_number": "+12223334455"
@@ -64,7 +65,7 @@ func TestCreateUser(t *testing.T) {
 			name: "success",
 
 			method: http.MethodPost,
-			path:   "/users",
+			path:   basePath,
 			body:   validBody,
 
 			expectedUserService: expectedUser,
@@ -80,7 +81,7 @@ func TestCreateUser(t *testing.T) {
 			name: "service returned error",
 
 			method: http.MethodPost,
-			path:   "/users",
+			path:   basePath,
 			body:   validBody,
 
 			expectedUserService: expectedUser,
@@ -97,7 +98,7 @@ func TestCreateUser(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			// в запрос зашивается логгер на уровне middlware, нужна заглушка
-			r := newCreateUserTestRequest(tt.method, tt.path, tt.body)
+			r := newCreateUserTestRequest(strings.NewReader(tt.body))
 			w := httptest.NewRecorder()
 
 			service := users_transport_http_mock.NewMockUsersService(t)
@@ -142,6 +143,6 @@ func TestCreateUser(t *testing.T) {
 
 }
 
-func newCreateUserTestRequest(method, url, body string) *http.Request {
-	return reqWithLogAndCtx(method, url, strings.NewReader(body))
+func newCreateUserTestRequest(body io.Reader) *http.Request {
+	return reqWithLogAndCtx(http.MethodPost, basePath, body)
 }
